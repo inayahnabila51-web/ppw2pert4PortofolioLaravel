@@ -7,10 +7,12 @@
     <h1 class="mb-4">Dashboard</h1>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-3"><x-stat-card label="Projects" :value="$totalProjects" /></div>
-        <div class="col-6 col-md-3"><x-stat-card label="Published" :value="$publishedCount" color="text-success" /></div>
-        <div class="col-6 col-md-3"><x-stat-card label="Draft" :value="$draftCount" color="text-secondary" /></div>
-        <div class="col-6 col-md-3"><x-stat-card label="Skills" :value="$totalSkills" color="text-warning" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Projects" :value="$totalProjects" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Published" :value="$publishedCount" color="text-success" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Draft" :value="$draftCount" color="text-secondary" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Skills" :value="$totalSkills" color="text-warning" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Messages" :value="$totalMessages" color="text-info" /></div>
+        <div class="col-6 col-md-4 col-xl-2"><x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="text-danger" /></div>
     </div>
 
     <div class="row g-3">

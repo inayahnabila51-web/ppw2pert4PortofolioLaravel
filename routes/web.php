@@ -1,11 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
+use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIK =====
 Route::get('/', fn () => view('home'))->name('home');
@@ -15,6 +17,12 @@ Route::get('/education', fn () => view('education'))->name('education');
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])
     ->name('projects.show');
+
+// Contact: tampil form (GET), kirim pesan (POST, maks 3 per menit per IP)
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
 
 // ===== WAJIB LOGIN + ADMIN =====
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -31,6 +39,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/projects/{project}/images', [ProjectGalleryController::class, 'store'])->name('projects.images.store');
         Route::put('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'update'])->name('projects.images.update');
         Route::delete('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.images.destroy');
+
+        // Latihan 3: pesan masuk
+        Route::resource('contacts', ContactAdminController::class)->only(['index', 'show']);
     });
 
     Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
