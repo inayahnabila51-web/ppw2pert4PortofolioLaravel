@@ -8,6 +8,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 // ===== PUBLIK =====
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
@@ -40,6 +41,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::put('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'update'])->name('projects.images.update');
         Route::delete('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.images.destroy');
 
+
+        // Kategori
+        Route::resource('categories', CategoryController::class)->except(['show', 'create']);
+        
         // Pesan masuk
         Route::resource('contacts', ContactAdminController::class)->only(['index', 'show']);
 

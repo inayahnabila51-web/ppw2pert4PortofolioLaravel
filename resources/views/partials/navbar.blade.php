@@ -12,6 +12,7 @@
                 <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
                 <a class="nav-link" href="{{ route('admin.projects.index') }}">Kelola Project</a>
                 <a class="nav-link" href="{{ route('skills.index') }}">Skills</a>
+                <a class="nav-link" href="{{ route('admin.categories.index') }}">Kategori</a>
                 @php $unreadNav = \App\Models\Contact::where('is_read', false)->count(); @endphp
                 <a class="nav-link" href="{{ route('admin.contacts.index') }}">
                     Messages
