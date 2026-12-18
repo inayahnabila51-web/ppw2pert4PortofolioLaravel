@@ -10,9 +10,9 @@ use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIK =====
-Route::get('/', fn () => view('home'))->name('home');
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::get('/about', fn () => view('about'))->name('about');
-Route::get('/education', fn () => view('education'))->name('education');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])
@@ -40,8 +40,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::put('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'update'])->name('projects.images.update');
         Route::delete('/projects/{project}/images/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.images.destroy');
 
-        // Latihan 3: pesan masuk
+        // Pesan masuk
         Route::resource('contacts', ContactAdminController::class)->only(['index', 'show']);
+
+        // Latihan 2: bersihkan cache portfolio
+        Route::post('/cache/clear', [DashboardController::class, 'clearCache'])->name('cache.clear');
     });
 
     Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
