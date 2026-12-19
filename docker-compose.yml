@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    image: portofolio-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment: &laravel-env
+      APP_KEY: ${APP_KEY}
+      APP_URL: http://localhost:8080
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: portofolio
+      DB_USERNAME: laravel
+      DB_PASSWORD: secret
+      QUEUE_CONNECTION: database
+      MAIL_MAILER: log
+    depends_on:
+      db:
+        condition: service_healthy
+
+  queue:
+    build: .
+    image: portofolio-app
+    restart: unless-stopped
+    command: php artisan queue:work --tries=1
+    environment: *laravel-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: portofolio
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laravel -d portofolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dbdata:
